@@ -25,7 +25,7 @@ const ButtonAppBar = (props: Props) => {
 		<Box sx={{ flexGrow: 1 }}>
 			<AppBar position="fixed">
 				<Toolbar>
-					<Stack direction={'row'} spacing={2} style={{ flexGrow: 1 }}>
+					<Stack direction={'row'} alignItems={'center'} spacing={2} style={{ flexGrow: 1 }}>
 					<IconButton size="large" edge="start" color="inherit" aria-label="menu" sx={{ mr: 2 }}>
 						<MenuIcon />
 					</IconButton>

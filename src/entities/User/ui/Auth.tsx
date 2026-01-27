@@ -14,7 +14,7 @@ import { jwtDecode } from 'jwt-decode';
 import type { UserType } from './model/userType';
 import { rootApi } from '../../../shared/api/rootAPI';
 import { useSnackbar } from 'notistack';
-import type { Axios, AxiosError } from 'axios';
+import type { AxiosError } from 'axios';
 
 type AuthProps = {
 	setUser: Dispatch<SetStateAction<UserType | null>>;
@@ -49,7 +49,7 @@ const Auth = ({ setUser }: AuthProps) => {
 		setLoading(true);
 		try {
 			const loginData = await rootApi.post<UserType>('/auth/login', { username: username, password: password });
-
+			console.log(loginData);
 			const accessToken = loginData.data.access_token;
 			console.log(jwtDecode(accessToken));
 			localStorage.setItem('accessToken', accessToken);
@@ -67,23 +67,40 @@ const Auth = ({ setUser }: AuthProps) => {
 	const handleRegister = async () => {
 		setLoading(true);
 		try {
-			const registerResponse = await fetch('https://todos-be.vercel.app/auth/register', {
-				method: 'POST',
-				body: JSON.stringify({ username: username, password: password }),
-				mode: 'cors',
-				headers: {
-					'Content-type': 'application/json',
-				},
+			await rootApi.post<UserType>('/auth/register', {
+				username: username,
+				password: password,
 			});
-			if (!registerResponse.ok) {
-				throw new Error('username already exists');
-			}
+			enqueueSnackbar('Welcom back!', { variant: 'success' });
 		} catch (error) {
-			alert(error);
+			const axiosError = error as AxiosError<{ message: string }>;
+			console.log(error);
+			enqueueSnackbar(axiosError.response?.data.message || 'Unknown error', { variant: 'error' });
 		} finally {
 			setLoading(false);
 		}
 	};
+
+	// const handleRegister = async () => {
+	// 	setLoading(true);
+	// 	try {
+	// 		const registerResponse = await fetch('https://todos-be.vercel.app/auth/register', {
+	// 			method: 'POST',
+	// 			body: JSON.stringify({ username: username, password: password }),
+	// 			mode: 'cors',
+	// 			headers: {
+	// 				'Content-type': 'application/json',
+	// 			},
+	// 		});
+	// 		if (!registerResponse.ok) {
+	// 			throw new Error('username already exists');
+	// 		}
+	// 	} catch (error) {
+	// 		alert(error);
+	// 	} finally {
+	// 		setLoading(false);
+	// 	}
+	// };
 
 	const handleChange = (_event: React.MouseEvent<HTMLElement>, newAlignment: string) => {
 		setLoginFormName(newAlignment);
