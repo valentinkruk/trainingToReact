@@ -11,12 +11,20 @@ import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import { useColorScheme } from '@mui/material/styles';
 import MaterialUISwitch from './switch';
+import { useTodosStore } from '../entities/Todo/model/store/useTodosStore';
 
 type Props = { username?: string };
 
 const ButtonAppBar = (props: Props) => {
 	const { username } = props;
 	const { mode, setMode } = useColorScheme();
+
+	const todos = useTodosStore((state) => state.todos);
+	// Не сделанные todo
+	const undoneTodos = todos.filter((todo) => !todo.completed);
+	// Сделанные todo
+	const doneTodos = todos.filter((todo) => todo.completed);
+
 	if (!mode) {
 		return null;
 	}
@@ -26,12 +34,12 @@ const ButtonAppBar = (props: Props) => {
 			<AppBar position="fixed">
 				<Toolbar>
 					<Stack direction={'row'} alignItems={'center'} spacing={2} style={{ flexGrow: 1 }}>
-					<IconButton size="large" edge="start" color="inherit" aria-label="menu" sx={{ mr: 2 }}>
-						<MenuIcon />
-					</IconButton>
+						<IconButton size="large" edge="start" color="inherit" aria-label="menu" sx={{ mr: 2 }}>
+							<MenuIcon />
+						</IconButton>
 						{username && (
 							<Typography variant="h6" component="div">
-								Todos
+								Todos{` ${undoneTodos.length}/${doneTodos.length} `}
 							</Typography>
 						)}
 						<Typography variant="h6" component="div">
