@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { mockTodos } from '../mockTodos';
 import type { TodoType } from '../todoType';
-import { devtools } from 'zustand/middleware'
+import { devtools } from 'zustand/middleware';
 
 type TodosState = {
 	todos: TodoType[];
@@ -9,13 +9,17 @@ type TodosState = {
 	setTodos: (todos: TodoType[]) => void;
 };
 // Функция для обновления списка тудушек
-export const useTodosStore = create<TodosState>((set) => {
-	return {
-		todos: mockTodos,
-		addTodo: (newTodo: TodoType) =>
-			set((state) => ({
-				todos: [newTodo, ...state.todos],
-			})),
-		setTodos: (todos: TodoType[]) => set({ todos }),
-	};
-});
+export const useTodosStore = create<TodosState>()(
+	devtools((set) => {
+		return {
+			todos: mockTodos,
+			addTodo: (newTodo: TodoType) =>
+				set((state) => {
+					return {
+						todos: [newTodo, ...state.todos],
+					};
+				}),
+			setTodos: (todos: TodoType[]) => set({ todos }),
+		};
+	})
+);

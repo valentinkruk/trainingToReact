@@ -9,8 +9,10 @@ const Todos = () => {
 	// const [todos, setTodos] = useState<TodoType[]>(mockTodos);
 	const [newTodoTitle, setNewTodoTitle] = useState('');
 	const [newTodoDescription, setNewTodoDescription] = useState('');
+
 	// Список наших тудушек
 	const todos = useTodosStore((state) => state.todos);
+
 	// Добавление новой тудушки в список todos
 	const addTodos = useTodosStore((state) => state.addTodo);
 	const setTodos = useTodosStore((state) => state.setTodos);
@@ -48,6 +50,8 @@ const Todos = () => {
 		};
 
 		addTodos(newTodo);
+		setNewTodoTitle('');
+		setNewTodoDescription('');
 	};
 
 	return (
