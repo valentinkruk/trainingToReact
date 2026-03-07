@@ -9,18 +9,14 @@ import {
 	ToggleButtonGroup,
 } from '@mui/material';
 import { AccountCircle, Visibility, VisibilityOff } from '@mui/icons-material';
-import { useState, type Dispatch, type SetStateAction, type SyntheticEvent } from 'react';
-import { jwtDecode } from 'jwt-decode';
+import { useContext, useState, type SyntheticEvent } from 'react';
 import type { UserType } from './model/userType';
 import { rootApi } from '../../../shared/api/rootAPI';
 import { useSnackbar } from 'notistack';
 import type { AxiosError } from 'axios';
+import { UserContext } from '../../Todo/model/provider/userContext';
 
-type AuthProps = {
-	setUser: Dispatch<SetStateAction<UserType | null>>;
-};
-
-const Auth = ({ setUser }: AuthProps) => {
+const Auth = () => {
 	// const {setUser} = props
 	const [username, setUserName] = useState('');
 	const [password, setPassowrd] = useState('');
@@ -28,6 +24,9 @@ const Auth = ({ setUser }: AuthProps) => {
 	const [loginFormName, setLoginFormName] = useState('login');
 	const [showPassword, setShowPassword] = useState(false);
 	const { enqueueSnackbar } = useSnackbar();
+
+	const userContext = useContext(UserContext);
+	const setUser = userContext.setUser;
 
 	const handleClickShowPassword = () => setShowPassword((show) => !show);
 
@@ -51,7 +50,6 @@ const Auth = ({ setUser }: AuthProps) => {
 			const loginData = await rootApi.post<UserType>('/auth/login', { username: username, password: password });
 			console.log(loginData);
 			const accessToken = loginData.data.access_token;
-			console.log(jwtDecode(accessToken));
 			localStorage.setItem('accessToken', accessToken);
 			setUser(loginData.data);
 			enqueueSnackbar('Welcom back!', { variant: 'success' });
@@ -80,27 +78,6 @@ const Auth = ({ setUser }: AuthProps) => {
 			setLoading(false);
 		}
 	};
-
-	// const handleRegister = async () => {
-	// 	setLoading(true);
-	// 	try {
-	// 		const registerResponse = await fetch('https://todos-be.vercel.app/auth/register', {
-	// 			method: 'POST',
-	// 			body: JSON.stringify({ username: username, password: password }),
-	// 			mode: 'cors',
-	// 			headers: {
-	// 				'Content-type': 'application/json',
-	// 			},
-	// 		});
-	// 		if (!registerResponse.ok) {
-	// 			throw new Error('username already exists');
-	// 		}
-	// 	} catch (error) {
-	// 		alert(error);
-	// 	} finally {
-	// 		setLoading(false);
-	// 	}
-	// };
 
 	const handleChange = (_event: React.MouseEvent<HTMLElement>, newAlignment: string) => {
 		setLoginFormName(newAlignment);

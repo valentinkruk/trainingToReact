@@ -2,7 +2,7 @@ import { jwtDecode, type JwtPayload } from 'jwt-decode';
 
 export const autoLogin = () => {
 	const token = localStorage.getItem('accessToken');
-	if (!token) return null;
+	// if (!token) return null;
 	if (token) {
 		try {
 			const decodedToken = jwtDecode<JwtPayload & { username: string }>(token);
@@ -11,13 +11,13 @@ export const autoLogin = () => {
 				return { username: decodedToken.username, access_token: token };
 			else {
 				localStorage.removeItem('accessToken');
-				return null;
+				return undefined;
 			}
 		} catch (error) {
 			console.error(error);
 			localStorage.removeItem('accessToken');
-			return null;
+			return undefined;
 		}
 	}
-	return null;
+	return undefined;
 };

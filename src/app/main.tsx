@@ -4,6 +4,7 @@ import App from './App.tsx';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { SnackbarProvider } from 'notistack';
+import { UserProvider } from '../entities/Todo/model/provider/UserProvider.tsx';
 
 const theme = createTheme({
 	colorSchemes: {
@@ -13,11 +14,13 @@ const theme = createTheme({
 
 createRoot(document.getElementById('root')!).render(
 	<>
-		<SnackbarProvider>
-			<ThemeProvider theme={theme}>
-				<CssBaseline />
-				<App />
-			</ThemeProvider>
-		</SnackbarProvider>
+		<UserProvider>
+			<SnackbarProvider>
+				<ThemeProvider theme={theme}>
+					<CssBaseline />
+					<App />
+				</ThemeProvider>
+			</SnackbarProvider>
+		</UserProvider>
 	</>
 );

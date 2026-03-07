@@ -13,11 +13,12 @@ import { useColorScheme } from '@mui/material/styles';
 import MaterialUISwitch from './switch';
 import { useTodosStore } from '../entities/Todo/model/store/useTodosStore';
 
-type Props = { username?: string };
+import { useUserStore } from '../entities/Todo/model/provider/userContext';
 
-const ButtonAppBar = (props: Props) => {
-	const { username } = props;
+const ButtonAppBar = () => {
 	const { mode, setMode } = useColorScheme();
+	const { user } = useUserStore();
+	const username = user?.username;
 
 	const todos = useTodosStore((state) => state.todos);
 	// Не сделанные todo

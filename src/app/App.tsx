@@ -5,23 +5,23 @@ import '@fontsource/roboto/700.css';
 
 import AppBar from './AppBar';
 
-import { useState } from 'react';
-
 import Auth from '../entities/User/ui/Auth';
-import type { UserType } from '../entities/User/ui/model/userType';
+
 import Todos from '../entities/Todo/ui/Todos';
-import { autoLogin } from '../shared/util/autoLogin';
+import { useUserStore } from '../entities/Todo/model/provider/userContext';
 
 function App() {
-	const userFromLS = autoLogin();
-	// нужно для хранения пользователя(user)
-	const [user, setUser] = useState<UserType | null>(userFromLS);
+	// const userFromLS = autoLogin();
+	// // нужно для хранения пользователя(user)
+	// const [user, setUser] = useState<UserType | null>(userFromLS);
+
+	const { user } = useUserStore();
 
 	return (
 		<>
-			<AppBar username={user?.username} />
+			<AppBar />
 			<div style={{ marginTop: '100px' }}></div>
-			{user ? <Todos /> : <Auth setUser={setUser} />}
+			{user ? <Todos /> : <Auth />}
 		</>
 	);
 }
